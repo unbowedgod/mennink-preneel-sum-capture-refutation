@@ -1,0 +1,208 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The sum-capture conjecture of Mennink and Preneel: the first claim fails"
+  description: >-
+    For a set Z of q bit strings of length n let β be the largest number of triples (x1, x2, z) in
+    X1 × X2 × Z with x1 ⊕ x2 = z, over all sets X1, X2 of q bit strings. In the security analysis of
+    permutation-based hash functions, Mennink and Preneel conjectured (Conjecture 5.3.2 of Mennink's
+    thesis, 2013) that for random Z there is a constant d with Pr(β > d q log q) → 0 for n → ∞ and
+    q < 2^(n/2). We prove in Lean that this claim is false, and that randomness plays no role: for
+    q = 2^⌊(n-1)/2⌋, every constant d and all large n, every set Z of q elements has β > d q log₂ q. The
+    reason is a theorem on subspaces: for all constants C and m and all large k, every set of at least 2^k
+    vectors in a space of dimension 2k + m over the field with two elements has at least Ck members in
+    some subspace of dimension k. The formulation of Steinberger (arXiv:1309.5582), who records the claim
+    as open, fails at its endpoint as well. The second claim of the conjecture (with q^(3/2)), bounds of
+    the form q polylog(q) and the range q ≤ 2^(αn) for a fixed α < 1/2 are not addressed, and no attack on
+    a hash function is given.
+  authors:
+    - "Danilo Hernandez"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Danilo Hernandez"
+
+classification:
+  arxiv: ["math.CO", "cs.CR"]
+  msc2020: ["11B30", "94A60", "05D40"]
+
+sources:
+  - title: "Sets of 2^k vectors in dimension 2k + m over the field with two elements have many members in a subspace of dimension k, and the sum-capture conjecture fails"
+    authors:
+      - "Danilo Hernandez"
+    type: "original-proof"
+    location: "README.md of this repository (statement and proof)"
+    relationship: "other"
+    note: >-
+      The theorem and the proof were found by an AI agent (see automation) for this formalization. They were
+      first posted by the same author as a single-file entry on 2026-11-30 at 12:08 PM ET, pull request 2319
+      to Okidoki9903/unsolved-science, of which this repository is the module-system version. We know of no
+      earlier presentation; the searches are described in README.md and do not establish novelty.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Provable Security of Cryptographic Hash Functions"
+    authors:
+      - "Bart Mennink"
+    id: "https://www.cs.ru.nl/~bmennink/pubs/13thesis.pdf"
+    type: "other"
+    location: "PhD thesis, KU Leuven, 2013; Section 5.3, Conjecture 5.3.2, and Appendix B.4"
+    relationship: "background"
+    note: >-
+      Source of the exact statement of the conjecture. Its first claim is refuted; the second is not
+      addressed. The heuristic argument of Appendix B.4 assumes q ≥ 2 and treats Z as a multiset. Theorem
+      5.3.1(i), which uses the first claim, is stated at q = 2^(n/2 (1-ε)), outside the sequence of the
+      refutation.
+    author_endorsement: "not-contacted"
+  - title: "Hash Functions Based on Three Permutations: A Generic Security Analysis"
+    authors:
+      - "Bart Mennink"
+      - "Bart Preneel"
+    id: "doi:10.1007/978-3-642-32009-5_20"
+    type: "paper"
+    location: "CRYPTO 2012, 330-347"
+    relationship: "background"
+    note: >-
+      The paper that the conjecture comes from. We have not read it; the statement is taken from the thesis
+      and compared with the account in arXiv:1309.5582.
+    author_endorsement: "not-contacted"
+  - title: "Open problems in hash function security"
+    authors:
+      - "Elena Andreeva"
+      - "Bart Mennink"
+      - "Bart Preneel"
+    id: "doi:10.1007/s10623-015-0096-0"
+    type: "paper"
+    location: "Designs, Codes and Cryptography 77 (2015), 611-631; Section 5, Sum-Capture Problem"
+    relationship: "background"
+    note: "Lists the further analysis of the conjecture among the open problems."
+    author_endorsement: "not-contacted"
+  - title: "The sum-capture problem for abelian groups"
+    authors:
+      - "John Steinberger"
+    id: "arXiv:1309.5582"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Proves the second claim up to a logarithmic factor and records that the first one remains open. Its
+      formulation of the first claim, with log |G|, is refuted at the endpoint α = 1/2.
+    author_endorsement: "not-contacted"
+  - title: "Minimizing the Two-Round Even-Mansour Cipher"
+    authors:
+      - "Shan Chen"
+      - "Rodolphe Lampe"
+      - "Jooyoung Lee"
+      - "Yannick Seurin"
+      - "John Steinberger"
+    id: "doi:10.1007/978-3-662-44371-2_3"
+    type: "paper"
+    location: "CRYPTO 2014, 39-56"
+    relationship: "background"
+    note: "Context only, cited as in the survey of 2015: another security proof that uses a sum-capture bound. Not read for this work."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/Okidoki9903/unsolved-science/pull/2319"
+    relationship: "supersedes"
+    note: >-
+      The same author's single-file version of this development, posted as a solution entry for catalogue
+      problem FORM-20162. The present repository ports it to Lean's module system and splits it into files.
+      The formal conjecture now only quantifies over sequences with q(n) → ∞, which excludes the degenerate
+      case q = 1 and makes the two negations stronger, and three statements are given with 2^⌊(n-1)/2⌋
+      directly instead of an auxiliary function.
+
+status:
+  scope: >-
+    Proved, with no sorry and only the standard axioms: the first claim of Conjecture 5.3.2 of Mennink's
+    thesis is false, for a random set of q elements and for q independent draws; for q = 2^⌊(n-1)/2⌋, every
+    constant d and all large n, every set of q elements has β > d q log₂ q; the theorem on subspaces that
+    implies it; and the failure of Steinberger's formulation at α = 1/2. Not addressed: the second claim
+    (q^(3/2)), bounds of the form q polylog(q), the range q ≤ 2^(αn) for a fixed α < 1/2, groups other than
+    (Z/2)^n, the security of the compression functions, and the other problems of the survey of 2015.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent with a local shell, Lean 4.36.0 and Mathlib v4.36.0. The proof and the Lean code were
+        produced by the agent. A separate agent session of the same model ported the code to Lean's module
+        system, wrote Challenge.lean and this metadata, excluded the degenerate case q = 1 from the formal
+        conjecture, and checked the citations against the sources that could be read.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        The agent was asked to settle entries of a public catalogue of open problems with complete Lean
+        proofs; this one is entry FORM-20162.
+  spend_usd: "not tracked"
+  notes: >-
+    The mathematics and the Lean code are the work of the AI agent, under the direction of the
+    responsible maintainer, who answers for the submission. Correctness of the formal statements rests on the Lean kernel and Comparator.
+
+fidelity:
+  divergences: >-
+    (1) Bit strings of length n are functions from Fin n to ZMod 2, and XOR is their addition. (2) The
+    first claim is formalized as: there is a real d such that for every sequence q(n) → ∞ with
+    q(n) < 2^(n/2) the probability tends to 0. The condition q(n) → ∞ is not in the source. It weakens the
+    conjecture and excludes the degenerate case q = 1, in which q log q = 0 < β. (3) The probability is a
+    ratio of cardinalities, over all sets of q elements in one model and over all q-tuples in the other. In
+    the second model repeated values are counted once in β, which can only lower β. (4) The logarithm in
+    the first claim is to base 2; in steinberger_endpoint it is the natural logarithm of |G|, as in the
+    source. (5) probSubset_eq_one and probIID_ge_half show that the claim also fails if the constant may
+    depend on the sequence q(n).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (packaging session)"
+  notes: >-
+    The packaging session compared the statements and definitions with the text of the thesis, of the survey
+    and of arXiv:1309.5582, and searched for prior work. It is the same model that wrote the proof, so this
+    is not an independent review. No review by a human expert is recorded.
+
+alignment:
+  namespace: "SumCapture"
+  statements:
+    - source: "Mennink 2013, Conjecture 5.3.2, first claim"
+      lean: "SumCapture.not_conjectureSubset"
+      module: "Challenge"
+      status: "proved"
+      note: "Negation of the claim for a uniformly random set of q elements."
+    - source: "Mennink 2013, Conjecture 5.3.2, first claim"
+      lean: "SumCapture.not_conjectureIID"
+      module: "Challenge"
+      status: "proved"
+      note: "Negation of the claim for q independent draws."
+    - source: "this repository"
+      lean: "SumCapture.every_set_violates"
+      module: "Challenge"
+      status: "proved"
+      note: "Deterministic form: every set of 2^⌊(n-1)/2⌋ elements violates the bound, for large n."
+    - source: "this repository"
+      lean: "SumCapture.probSubset_eq_one"
+      module: "Challenge"
+      status: "proved"
+      note: "The probability is 1 for a random set, along q = 2^⌊(n-1)/2⌋."
+    - source: "this repository"
+      lean: "SumCapture.probIID_ge_half"
+      module: "Challenge"
+      status: "proved"
+      note: "The probability is at least 1/2 for independent draws, along q = 2^⌊(n-1)/2⌋."
+    - source: "this repository"
+      lean: "SumCapture.dense_subspace"
+      module: "Challenge"
+      status: "proved"
+      note: "The theorem on subspaces behind the refutation."
+    - source: "Steinberger, arXiv:1309.5582, Section 1, first conjecture, at the endpoint α = 1/2"
+      lean: "SumCapture.steinberger_endpoint"
+      module: "Challenge"
+      status: "proved"
+      note: "The formulation with log |G| fails for every set of size |G|^(1/2), G = (Z/2)^(2k), k large."
+
+acknowledgements: >-
+  Mathlib; B. Mennink and B. Preneel for the conjecture.

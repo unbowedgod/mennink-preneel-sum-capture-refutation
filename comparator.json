@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SumCapture.not_conjectureSubset",
+    "SumCapture.not_conjectureIID",
+    "SumCapture.every_set_violates",
+    "SumCapture.probSubset_eq_one",
+    "SumCapture.probIID_ge_half",
+    "SumCapture.dense_subspace",
+    "SumCapture.steinberger_endpoint"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
